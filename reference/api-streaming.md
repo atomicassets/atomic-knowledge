@@ -54,11 +54,11 @@ There is no `/v1/transfers` Socket.IO namespace. The transfers socket handler re
 
 Source: `atomicassets-api (2.2.0, cf8bf323) src/api/namespaces/atomicassets/routes/transfers.ts` (`createSocketApiNamespace(this.server, this.core.path + '/v1/offers')`), `.../offers.ts` (same namespace path)
 
-## Template buyoffers emit no socket events at this commit
+## Template buyoffers emit a lifecycle event only on creation
 
 `reference/api.md` records that template-buyoffer socket notifications fire only for new offers, never for cancellation or fulfillment. The source matches: the `atomicmarket` namespace's `socket()` registers `templateBuyofferSockets` beside the sales, auction, and buyoffer handlers, and that handler emits `new_template_buyoffer` (room `new_template_buyoffers`) only on `lognewtbuyo`, with no cancel or fulfill branch. Track cancellation and fulfillment by polling `/atomicmarket/v1/template_buyoffers` rather than over the socket.
 
-Source: `atomicassets-api (2.2.0, cf8bf323) src/api/namespaces/atomicmarket/routes/template-buyoffers.ts:127-170` (`templateBuyofferSockets`, emits only on `lognewtbuyo`), `src/api/namespaces/atomicmarket/index.ts:187-190` (`socket()` registers all four handlers); live `/health` reads of `wax.api.atomicassets.io` and `test.wax.api.atomicassets.io`, both reporting `2.2.0`
+Source: `atomicassets-api (2.2.0, cf8bf323) src/api/namespaces/atomicmarket/routes/template-buyoffers.ts:127-170` (`templateBuyofferSockets`, emits only on `lognewtbuyo`), `src/api/namespaces/atomicmarket/index.ts:187-190` (`socket()` registers all four handlers); live `/health` reads of `wax.api.atomicassets.io` and `test.wax.api.atomicassets.io`, both reporting `2.8.1`
 
 ## Socket connections carry no app-layer auth or rate limit
 

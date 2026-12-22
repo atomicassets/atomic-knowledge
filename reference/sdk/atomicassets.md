@@ -114,7 +114,7 @@ await api.getTemplates({ collection_name: 'pixeltycoons' }, 1, 2);
 // -> ITemplate[] of length 2
 ```
 
-Every getter throws `ApiError` on a non-200 response or a `success: false` body, so a rejected promise is the failure signal; there is no undefined-on-error path. A refused path segment is the one failure that is not an `ApiError`, because it is raised before a request exists. List endpoints reject `limit` above the deployment cap (100 on the reference deployment) with HTTP 400, surfaced as an `ApiError`; bound `limit` to 100 and page through. See [atomicassets-api HTTP API](../api.md#list-endpoints-cap-limit-at-100) ("List endpoints cap limit at 100").
+Every getter throws `ApiError` on a non-200 response or a `success: false` body, so a rejected promise is the failure signal; there is no undefined-on-error path. A refused path segment is the one failure that is not an `ApiError`, because it is raised before a request exists. List endpoints reject `limit` above the endpoint's cap (on the reference deployment, 5000 for accounts and burns, 1000 for assets, collections, schemas, and templates, and 100 for transfers, offers, and logs) with HTTP 400, surfaced as an `ApiError`; bound `limit` to 100 and page through. See [atomicassets-api HTTP API](../api.md#each-list-endpoint-caps-limit) ("Each list endpoint caps limit").
 
 Source: atomicassets-sdk (v2.1.1, 5c70c62) src/API/Explorer/index.ts:303-309 (`fetchEndpoint` error handling); live reads against `https://wax.api.atomicassets.io`
 
@@ -221,4 +221,4 @@ Three read paths cover different needs, consistent with `guides/querying-the-api
 - **Raw HTTP against the atomicassets-api** when you are not in a JS runtime, or want full control over paging and caching without the wrapper. The endpoints, the limit cap, and the lifecycle-state enums are in [atomicassets-api HTTP API](../api.md).
 - **Chain table reads** (`RpcApi` here, or `@wharfkit/antelope`'s `get_table_rows`) when you need unindexed chain truth without indexer lag, or a node is your only backend. Note the numeric-key and `show_payer` pitfalls of the typed WharfKit client in [@wharfkit/antelope client behavior](../wharfkit.md); `RpcApi` reads through its own queue and cache instead.
 
-List endpoints reached through `ExplorerApi` inherit the deployment's `limit` cap of 100; see [atomicassets-api HTTP API](../api.md#list-endpoints-cap-limit-at-100) ("List endpoints cap limit at 100").
+List endpoints reached through `ExplorerApi` inherit the deployment's per-endpoint `limit` caps; see [atomicassets-api HTTP API](../api.md#each-list-endpoint-caps-limit) ("Each list endpoint caps limit").

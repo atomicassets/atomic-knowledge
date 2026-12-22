@@ -18,7 +18,7 @@ The pages are read against these baselines:
 
 - `atomicassets-contract` at `v2.0.0`
 - `atomicmarket-contract` at `v2.0.0`
-- `atomicassets-api` at tag `2.2.0`, commit `cf8bf323`, the version both hosted deployments report on `/health`
+- `atomicassets-api` at tag `2.2.0`, commit `cf8bf323` (the hosted WAX mainnet and testnet deployments report a `2.8` release on `/health`)
 - `atomictools-contract` at commit `d89ce79e4`, which the deployed `atomictoolsx` ABI on WAX matches exactly
 - `atomicassets-sdk` at tag `v2.1.1`, commit `5c70c62`, and `atomicmarket-sdk` at tag `v2.4.1`, commit `437300b`
 - `@atomichub/vert` at `2.2.0`
