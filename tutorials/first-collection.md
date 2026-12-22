@@ -93,7 +93,7 @@ export const session = new Session({
 })
 ```
 
-`Chains.WAXTestnet` is the chain WAX testnet runs V2 on. [Build a session and sign](../guides/signing.md) explains every field, the chain ids behind each constant, and how a browser signer drops into the same shape.
+`Chains.WAXTestnet` is the chain definition for WAX testnet, which runs the same V2 contracts as WAX mainnet. [Build a session and sign](../guides/signing.md) explains every field, the chain ids behind each constant, and how a browser signer drops into the same shape.
 
 ### Checkpoint
 

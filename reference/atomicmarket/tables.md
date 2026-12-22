@@ -10,7 +10,7 @@ Every entry cites its declaration in `include/atomicmarket.hpp` (paths relative 
 
 See [AtomicMarket marketplaces](marketplaces.md#registering-a-marketplace-with-regmarket) ("Registering a marketplace with regmarket") for marketplace attribution and [AtomicMarket fees and royalties](fees-and-royalties.md#the-collection-fee-applies-at-execution-time-not-at-listing-time) ("The collection fee applies at execution time, not at listing time") for execution-time collection fees and [AtomicMarket fees and royalties](fees-and-royalties.md#the-royalty-log-actions-are-trace-only-and-dust-always-reconciles) ("The royalty log actions are trace-only and dust always reconciles") for trace-only royalty logs. This page stays brief on those topics and cross-links instead of repeating them.
 
-See [AtomicAssets V2 upgrade](../atomicassets/v2-upgrade.md#deployment-status) ("Deployment status") for the live-chain read confirming the royalty tables below are source-verified but not yet observable on any publicly reachable chain.
+See [AtomicAssets V2 upgrade](../atomicassets/v2-upgrade.md#deployment-status) ("Deployment status") for the live-chain read confirming the royalty tables below exist on WAX mainnet, WAX testnet, and jungle4.
 
 ## sales
 
@@ -152,7 +152,7 @@ Contract-wide configuration, mutated only by the admin actions. See [AtomicMarke
 | `atomicassets_account` | name | The linked AtomicAssets contract account. Not settable through any action in this source; fixed at compile time to `atomicassets::ATOMICASSETS_ACCOUNT` (`atomicassets`). |
 | `delphioracle_account` | name | The linked Delphi Oracle contract account. Not settable through any action in this source; fixed at compile time to `delphioracle::DELPHIORACLE_ACCOUNT` (`delphioracle`). |
 
-See [AtomicAssets V2 upgrade](../atomicassets/v2-upgrade.md#deployment-status) ("Deployment status") for the live read confirming `version` still reads `"1.3.3"` (the V1 default field set) on public WAX mainnet, jungle4 testnet, and wax-testnet RPC nodes; re-check before relying on it.
+See [AtomicAssets V2 upgrade](../atomicassets/v2-upgrade.md#deployment-status) ("Deployment status") for the live read of `version`, which is `"2.0.0"` on WAX mainnet, WAX testnet, and jungle4.
 
 Source: `include/atomicmarket.hpp:638-653`
 

@@ -6,7 +6,7 @@ key-modules: ["atomicassets-contract (v2.0.0): src/atomicassets.cpp, include/ato
 
 # Attribute data precedence
 
-An asset's displayed attributes can come from up to three separate storage locations that all serialize against the same schema: the template's immutable data, the asset's own immutable data, and the asset's mutable data. The contract never merges these on-chain - every table stores its own layer as raw serialized bytes, and it is up to whatever reads the chain (an indexer, an API, a client library) to deserialize each layer and combine them into one effective attribute set. When more than one layer defines the same attribute name, the layers do not average or concatenate: one layer's value wins outright. (V2 adds a fourth layer, template mutable data; see "Changed in V2" below.) Contract citations below are against tag `v2.0.0` of `atomicassets-contract` (the release pinned for both testnets).
+An asset's displayed attributes can come from up to three separate storage locations that all serialize against the same schema: the template's immutable data, the asset's own immutable data, and the asset's mutable data. The contract never merges these on-chain - every table stores its own layer as raw serialized bytes, and it is up to whatever reads the chain (an indexer, an API, a client library) to deserialize each layer and combine them into one effective attribute set. When more than one layer defines the same attribute name, the layers do not average or concatenate: one layer's value wins outright. (V2 adds a fourth layer, template mutable data; see "Changed in V2" below.) Contract citations below are against tag `v2.0.0` of `atomicassets-contract` (the release deployed on WAX mainnet, WAX testnet, and jungle4).
 
 ## Where each layer lives
 

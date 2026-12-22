@@ -6,7 +6,7 @@ key-modules: ["atomicassets-contract (v2.0.0): src/atomicassets.cpp, include/ato
 
 # AtomicAssets backing tokens
 
-The `atomicassets` contract's fungible-token backing mechanism: the deposit-then-spend pattern, where backed value is stored, how it was recovered, and the RAM-payer consequence of backing an asset. Baseline is the V2 contract, tag `v2.0.0` of `atomicassets-contract` (the release pinned for both testnets); the single most material V2 change is that backing is now deprecated, covered below.
+The `atomicassets` contract's fungible-token backing mechanism: the deposit-then-spend pattern, where backed value is stored, how it was recovered, and the RAM-payer consequence of backing an asset. Baseline is the V2 contract, tag `v2.0.0` of `atomicassets-contract` (the release deployed on WAX mainnet, WAX testnet, and jungle4); the single most material V2 change is that backing is now deprecated, covered below.
 
 ## Depositing tokens before backing
 
@@ -46,4 +46,4 @@ Source: `src/atomicassets.cpp:789-790` (mintasset abort), `src/atomicassets.cpp:
 
 ## Live-chain status
 
-See [AtomicAssets V2 upgrade](v2-upgrade.md#deployment-status) ("Deployment status"): `backasset` is still a live, non-deprecated action on WAX mainnet. The deprecation described above is a fact about the V2 contract source; confirm which contract build a target chain is running before treating "backing is disabled" as universally true.
+See [AtomicAssets V2 upgrade](v2-upgrade.md#deployment-status) ("Deployment status"): WAX mainnet, WAX testnet, and jungle4 all run the V2 build, so the deprecation described above is live on each of them. On any other chain, confirm which contract build it runs before treating "backing is disabled" as universally true.

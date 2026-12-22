@@ -26,4 +26,4 @@ npm install
 node --test
 ```
 
-The two reading starters run anywhere. The three signing starters run against WAX testnet, which is where the V2 contracts are deployed, so nothing they do costs anything or touches a mainnet. Use a testnet key and only a testnet key: [Build a session and sign](../guides/signing.md#construct-the-session) covers where that key lives and why the environment is the only place it belongs.
+The two reading starters run anywhere. The three signing starters run against WAX testnet, so nothing they do costs anything or touches a mainnet. Use a testnet key and only a testnet key: [Build a session and sign](../guides/signing.md#construct-the-session) covers where that key lives and why the environment is the only place it belongs.

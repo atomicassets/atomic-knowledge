@@ -86,8 +86,8 @@ These six are the chains the SDK network factories name (`wax`, `wax-testnet`, `
 
 Source: live `GET /v1/chain/get_info` against each node in the table, each returning the `chain_id` on its row; the same six ids read from `@wharfkit/common (1.5.0) src/common/chains.ts:202-334` (`Chains`) and `:339-354` (`chainIdsToIndices`), which agree with the live reads
 
-## WAX testnet is where V2 runs
+## WAX mainnet, WAX testnet, and jungle4 run V2
 
-WAX testnet runs the full V2 AtomicAssets and AtomicMarket contracts, WAX mainnet still runs V1, and jungle4 carries the V2 code with its tables unseeded, so a session that has to exercise V2 behavior points at `Chains.WAXTestnet`. See [AtomicAssets V2 upgrade](../reference/atomicassets/v2-upgrade.md#deployment-status) ("Deployment status") for the live reads behind that split and for why the contract's own `version` field does not settle it.
+All three chains run the V2 AtomicAssets and AtomicMarket contracts, so a session that has to exercise V2 behavior before mainnet points at `Chains.WAXTestnet`. See [AtomicAssets V2 upgrade](../reference/atomicassets/v2-upgrade.md#deployment-status) ("Deployment status") for the live reads behind that statement and for the check to run on any other chain.
 
-Source: `reference/atomicassets/v2-upgrade.md` ("Deployment status"), which cites the live `get_abi` and `get_table_rows` reads across the three chains
+Source: `reference/atomicassets/v2-upgrade.md` ("Deployment status"), which cites the live `get_code_hash`, `get_abi`, and `get_table_rows` reads across the three chains

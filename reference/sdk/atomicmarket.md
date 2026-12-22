@@ -97,7 +97,7 @@ Three getters read the AtomicMarket v2 royalty configuration that backs the fee 
 
 `getRoyaltyConfig` is the one getter that does not throw on every failure. It catches HTTP 416 and returns `null`, because 416 is the API's answer for a collection with no royalty config, which is a normal result rather than an error. Any other status still raises `ApiError`.
 
-That mapping is what makes the mainnet case quiet rather than loud. WAX mainnet still runs the V1 contracts, and its reference deployment answers `/atomicmarket/v1/royalties/{collection}` with HTTP 416 and `{"success": false, "message": "Royalty config not found"}` for every collection, so `getRoyaltyConfig` returns `null` there and never raises. Guard on `null`, not on `ApiError`: a caller who treats `null` as "this collection has no royalties" reads a mainnet-wide "the route has no data" as a per-collection fact. Point the getter at a deployment carrying V2, such as WAX testnet, matching the mainnet-versus-testnet split in [Query the API and chain tables](../../guides/querying-the-api.md).
+That mapping is what makes the empty case quiet rather than loud. The reference deployment answers `/atomicmarket/v1/royalties/{collection}` with HTTP 416 and `{"success": false, "message": "Royalty config not found"}` for a collection with no royalty configuration, so `getRoyaltyConfig` returns `null` for it and never raises. Guard on `null`, not on `ApiError`. WAX mainnet and WAX testnet both run V2, and both hold collections with a configuration.
 
 Live reads against the WAX testnet deployment `https://test.wax.api.atomicassets.io`:
 
@@ -140,7 +140,7 @@ Two fields carry the shape of the row. `category` names the rule that paid, one 
 
 Filters travel as `RoyaltyPayoutApiParams`: `recipient`, `collection_name`, `asset_id`, `symbol`, `listing_type`, `listing_id`, and `category`, each taking one value or several joined with commas, plus `sort` (`created` or `amount`), `order`, the date window, and a primary boundary (`ids`, `lower_bound`, `upper_bound`) that ranges over `log_global_sequence`. `RoyaltyAccountApiParams` is narrower on purpose: `collection_name`, `symbol`, and the date window alone, because that route groups its rows by token symbol and has no primary column left to bound. `RoyaltyListingType`, `RoyaltyPayoutCategory`, and `RoyaltyPayoutSort` ship as runtime values for those filter strings.
 
-Neither payout reader maps a status to `null`; `getRoyaltyConfig` remains the only getter that does. An empty ledger is an empty result rather than an absent one, which is what a chain still running AtomicMarket V1 returns: it logs no payouts, so WAX mainnet answers the list with `[]` and the count with `0`.
+Neither payout reader maps a status to `null`; `getRoyaltyConfig` remains the only getter that does. An empty ledger is an empty result rather than an absent one, which is what a chain still running AtomicMarket V1 returns, because it logs no payouts.
 
 Live reads, the first three against the WAX testnet deployment and the last against WAX mainnet:
 
@@ -153,7 +153,7 @@ await test.getRoyaltyPayouts({ collection_name: 'royaltycol11' }, 1, 2);
 //       amount: '1250000', token_symbol: 'WAX', token_precision: 8, token_contract: 'eosio.token',
 //       txid: '6df6118a...', created_at_block: '414927681', created_at_time: '1783387748000' }, ... ]
 
-await test.countRoyaltyPayouts({});
+await test.countRoyaltyPayouts({ collection_name: 'royaltycol11' });
 // -> 20   (the route answers the string "20"; countEndpoint parses it)
 
 await test.getRoyaltyAccount('jacktestr125');
@@ -161,10 +161,10 @@ await test.getRoyaltyAccount('jacktestr125');
 //       amount: '76875000', payout_count: '10' }]
 
 await marketApiForNetwork('wax').getRoyaltyPayouts({}, 1, 2);
-// -> []   (WAX mainnet runs AtomicMarket V1, which settles no logged royalties)
+// -> rows of the same shape (WAX mainnet runs AtomicMarket V2)
 ```
 
-Source: atomicmarket-sdk (v2.4.1, 437300b) src/API/Explorer/index.ts:170-187 (the three readers, the newest-first note, and the empty-ledger case on a V1 chain), src/API/Explorer/Objects.ts:222-250 (`IRoyaltyPayout`, the null rules, `amount` in raw units), src/API/Explorer/Objects.ts:252-258 (`IRoyaltyAccountTotal`), src/API/Explorer/Objects.ts:33-37 (`IMarketToken`), src/API/Explorer/Enums.ts:93-121 (`RoyaltyListingType`, `RoyaltyPayoutCategory`, `RoyaltyPayoutSort`), src/API/Explorer/Params.ts:61-77 (`RoyaltyPayoutApiParams`), src/API/Explorer/Params.ts:79-86 (`RoyaltyAccountApiParams`); live reads of `/atomicmarket/v1/royalties/payouts?collection_name=royaltycol11&limit=2` (200, the two rows above, the second showing a `template` category with `template_id` set and `rule_id` null), `/payouts/_count` (200, `"20"`), and `/accounts/jacktestr125` on `https://test.wax.api.atomicassets.io`, and of the same three routes on `https://wax.api.atomicassets.io` (200, empty list and count `"0"`)
+Source: atomicmarket-sdk (v2.4.1, 437300b) src/API/Explorer/index.ts:170-187 (the three readers, the newest-first note, and the empty-ledger case on a V1 chain), src/API/Explorer/Objects.ts:222-250 (`IRoyaltyPayout`, the null rules, `amount` in raw units), src/API/Explorer/Objects.ts:252-258 (`IRoyaltyAccountTotal`), src/API/Explorer/Objects.ts:33-37 (`IMarketToken`), src/API/Explorer/Enums.ts:93-121 (`RoyaltyListingType`, `RoyaltyPayoutCategory`, `RoyaltyPayoutSort`), src/API/Explorer/Params.ts:61-77 (`RoyaltyPayoutApiParams`), src/API/Explorer/Params.ts:79-86 (`RoyaltyAccountApiParams`); live reads of `/atomicmarket/v1/royalties/payouts?collection_name=royaltycol11&limit=2` (200, the two rows above, the second showing a `template` category with `template_id` set and `rule_id` null), `/payouts/_count?collection_name=royaltycol11` (200, `"20"`), and `/accounts/jacktestr125` on `https://test.wax.api.atomicassets.io`, and of the payout list and its count on `https://wax.api.atomicassets.io` (200, rows and a non-zero count)
 
 ## Reading the market config, including the delphi pairs
 
@@ -181,14 +181,15 @@ await test.getConfig();
 // -> { atomicmarket_contract: 'atomicmarket', version: '2.0.0',
 //      maker_market_fee: 0.01, taker_market_fee: 0.01,
 //      minimum_auction_duration: 120, maximum_auction_duration: 2592000,
-//      minimum_bid_increase: 0.1, auction_reset_duration: 120,
-//      supported_tokens: [{ token_contract: 'eosio.token', token_symbol: 'WAX', token_precision: 8 }],
+//      minimum_bid_increase: 0.05, auction_reset_duration: 120,
+//      supported_tokens: [{ token_contract: 'eosio.token', token_symbol: 'WAX', token_precision: 8 },
+//                         { token_contract: 'alien.worlds', token_symbol: 'TLM', token_precision: 4 }],
 //      supported_pairs: [{ listing_symbol: 'USD', settlement_symbol: 'WAX', delphi_pair_name: 'waxpusd',
 //                          invert_delphi_pair: false,
 //                          data: { median: 35, median_precision: 4, base_precision: 8, quote_precision: 2, ... } }] }
 ```
 
-The `version` string is the contract's own, so it reads `1.3.3` against a mainnet host and `2.0.0` against a V2 deployment. Table presence, not the version string, is the authoritative V2 check; see [AtomicAssets V2 upgrade](../atomicassets/v2-upgrade.md).
+The `version` string is the contract's own, and it reads `2.0.0` on WAX mainnet and on WAX testnet. Table presence, not the version string, is the authoritative V2 check; see [AtomicAssets V2 upgrade](../atomicassets/v2-upgrade.md).
 
 Source: atomicmarket-sdk (v2.4.1, 437300b) src/API/Explorer/index.ts:142-144 (`getConfig`), src/API/Explorer/Objects.ts (`IMarketConfig`, `IMarketPair`); live read of `https://test.wax.api.atomicassets.io/atomicmarket/v1/config`
 

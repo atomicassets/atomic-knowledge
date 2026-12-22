@@ -2,6 +2,15 @@
 
 What each release of this corpus changed, one release per tag. `Corrected` comes first in every release, because a fact that was wrong is what a returning reader has to see before anything else. The other sections are `Added`, `Revalidated`, and `Removed`, in that order, and a section with nothing in it is left out.
 
+## 2026.12.0
+
+### Corrected
+
+- WAX mainnet runs the V2 contracts. `get_code_hash` for `atomicassets` and `atomicmarket` returns the `v2.0.0` Release checksums on WAX mainnet, WAX testnet, and jungle4. `reference/atomicassets/v2-upgrade.md`, `reference/validation.md`, and every page that called mainnet a V1 chain state the V2 behavior for it, `backasset` aborting included.
+- The hosted royalty configuration route answers 200 on WAX mainnet for a collection with a royalty configuration and 416 for one without. `reference/api.md`, `reference/sdk/atomicmarket.md`, `guides/querying-the-api.md`, and `concepts/royalties.md` called 416 the answer for every mainnet collection.
+- `config.version` in `atomicmarket` reads `2.0.0` on all three chains, and `minimum_bid_increase` on WAX mainnet reads `0.05000000000000000`.
+- `reference/atomicmarket/fees-and-royalties.md` gives the bonus fee per chain: 1% to `eco.atomic` on WAX mainnet, 2% to `wax` on WAX testnet.
+
 ## 2026.08.4
 
 ### Added

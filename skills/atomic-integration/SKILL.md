@@ -25,7 +25,7 @@ Work on WAX testnet first. Every flow below is the same on mainnet, and the mist
 
 Switching network swaps both hosts, never one. The `atomicassets` and `atomicmarket` contract accounts carry the same names on both chains, so nothing in an action's data changes and a half-switched integration reads an unrelated chain while every request keeps answering 200.
 
-WAX testnet is where V2 runs. WAX mainnet still runs the V1 contracts, and jungle4 carries the V2 code with its tables unseeded, so any V2-only behavior (the royalty layer, the bundle retirement, the tables V2 adds) is exercisable on testnet and absent on mainnet. The contract's own `version` field does not settle which one a chain runs; table presence does.
+WAX mainnet, WAX testnet, and jungle4 all run the V2 contracts, so V2-only behavior (the royalty layer, the bundle retirement, the tables V2 adds) applies on mainnet and can be exercised on testnet first. On any other chain, check table presence to settle which version runs, because the contract's own `version` field is only as accurate as the operator's last `setversion` call.
 
 Reads need no key, no account, and no registration. A key is needed only to sign. Build the session first, from [Build a session and sign](../../guides/signing.md), which carries the install lines, the chain ids, and the actor and permission pair.
 
@@ -84,4 +84,4 @@ Full detail: [@atomichub/atomicmarket SDK](../../reference/sdk/atomicmarket.md) 
 
 ## Version pins
 
-Re-check a fact that names a version when that dependency moves. This skill is written against `@atomichub/atomicassets` 2.1.1 and `@atomichub/atomicmarket` 2.4.1, and the contract behavior against `atomicassets-contract` v2.0.0-rc4 and `atomicmarket-contract` v2.0.0-rc2. [Validation log](../../reference/validation.md) records how each page was validated and against what.
+Re-check a fact that names a version when that dependency moves. This skill is written against `@atomichub/atomicassets` 2.1.1 and `@atomichub/atomicmarket` 2.4.1, and the contract behavior against `atomicassets-contract` v2.0.0 and `atomicmarket-contract` v2.0.0. [Validation log](../../reference/validation.md) records how each page was validated and against what.

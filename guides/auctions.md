@@ -179,7 +179,7 @@ await session.transact({
 
 Authorization: the bidder. The bidder's AtomicMarket balance must already cover the bid amount (`guides/deposits.md`): `auctionbid` debits the balance directly, it does not accept a token transfer inline.
 
-The first bid only needs to meet or exceed `starting_bid`. Every subsequent bid must clear the current bid by at least the contract's configured `minimum_bid_increase` (a relative fraction, default `0.1`: a 10% increase over the current bid), read live from `config`. When a new bid is accepted, the previous highest bidder's amount is credited straight back to their AtomicMarket balance: no separate refund action is needed. Bidding within `auction_reset_duration` (default 120 seconds) of the current end time extends `end_time` to `auction_reset_duration` from the moment of the bid, as an anti-snipe extension; it never shortens the auction.
+The first bid only needs to meet or exceed `starting_bid`. Every subsequent bid must clear the current bid by at least the contract's configured `minimum_bid_increase` (a relative fraction, contract default `0.1`; WAX mainnet and WAX testnet set `0.05`, a 5% increase over the current bid), read live from `config`. When a new bid is accepted, the previous highest bidder's amount is credited straight back to their AtomicMarket balance: no separate refund action is needed. Bidding within `auction_reset_duration` (default 120 seconds) of the current end time extends `end_time` to `auction_reset_duration` from the moment of the bid, as an anti-snipe extension; it never shortens the auction.
 
 Failure modes asserted in source:
 
