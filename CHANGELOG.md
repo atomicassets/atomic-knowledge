@@ -2,6 +2,12 @@
 
 What each release of this corpus changed, one release per tag. `Corrected` comes first in every release, because a fact that was wrong is what a returning reader has to see before anything else. The other sections are `Added`, `Revalidated`, and `Removed`, in that order, and a section with nothing in it is left out.
 
+## 2026.12.3
+
+### Added
+
+- `guides/mutable-data.md` shows how a game keeps levels, XP, and skins in mutable data: full-map updates, attribute types, image changes, typed API filters, and AtomicHub market filters.
+
 ## 2026.12.2
 
 ### Removed

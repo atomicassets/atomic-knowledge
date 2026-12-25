@@ -31,6 +31,7 @@ Start here. Find the outcome you are working toward below, read the file on that
 | Work out what a collection, a schema, a template, and an asset each own | `reference/atomicassets/structure.md` |
 | Look up one AtomicAssets action: parameters, authorization, RAM payer, V2 changes | `reference/atomicassets/actions.md` |
 | Read or index one AtomicAssets table row | `reference/atomicassets/tables.md` |
+| Keep levels, XP, or skins in mutable data, and let players filter by them | `guides/mutable-data.md` |
 | Choose an attribute type, or find out why a value was rejected | `reference/atomicassets/custom-types.md` |
 | Decode an attribute blob read straight from a chain table | `reference/atomicassets/serialization.md` |
 | Decide which layer an attribute value comes from when template and asset disagree | `reference/atomicassets/data-precedence.md` |
