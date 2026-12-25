@@ -4,11 +4,9 @@ Validated, source-cited knowledge for building on the Atomic ecosystem on WAX an
 
 Every statement in this repository was validated against contract or indexer source code, or against live chain reads, before inclusion. The material is aimed at developers and coding agents building Atomic integrations: marketplaces, wallets, indexers, bots, and tooling.
 
-The rendered site is [docs.atomicassets.io](https://docs.atomicassets.io), which serves one pinned revision of this repository.
-
 ## Start here
 
-Agents read `AGENTS.md`, whose routing table maps a task to the file that answers it. Humans read the site, or browse `reference/` for facts and `guides/` for end-to-end workflows. Each fact stands alone: take a section at face value and do not extrapolate past what it states.
+Agents read `AGENTS.md`, whose routing table maps a task to the file that answers it. Humans browse `reference/` for facts and `guides/` for end-to-end workflows. Each fact stands alone: take a section at face value and do not extrapolate past what it states.
 
 ## How facts are validated
 
@@ -48,9 +46,9 @@ WAX mainnet, WAX testnet, and jungle4 all run the V2 `atomicassets` and `atomicm
 
 ## Consuming this repository
 
-Pin a revision rather than tracking `main`. A fact is checkable only against the revision it was read at, and the docs site consumes this repository the same way.
+Pin a revision rather than tracking `main`. A fact is checkable only against the revision it was read at.
 
-The rendered set is the markdown under `reference/` and `guides/`. `AGENTS.md` and `skills/atomic-integration/SKILL.md` are served byte for byte, because both are written to be handed to an agent unedited.
+`AGENTS.md` and `skills/atomic-integration/SKILL.md` are written to be handed to an agent unedited.
 
 ## Reporting a fact error
 
