@@ -6,7 +6,7 @@ key-modules: ["atomicassets-contract (v2.0.0): src/atomicassets.cpp, include/ato
 
 # AtomicAssets notifications
 
-How a collection opts a smart contract into `require_recipient` notifications, which actions notify which parties, and what a notified contract can and cannot assume. Baseline is the V2 contract, tag `v2.0.0` of `atomicassets-contract` (the release pinned for both testnets); differences from V1 are called out under "Changed in V2."
+How a collection opts a smart contract into `require_recipient` notifications, which actions notify which parties, and what a notified contract can and cannot assume. Baseline is the V2 contract, tag `v2.0.0` of `atomicassets-contract` (the release deployed on WAX mainnet, WAX testnet, and jungle4); differences from V1 are called out under "Changed in V2."
 
 ## Collection notify accounts
 
@@ -55,4 +55,4 @@ Source: `src/atomicassets.cpp:917-943` (setrampayer), `src/atomicassets.cpp:946-
 
 ## Live-chain status
 
-See [AtomicAssets V2 upgrade](v2-upgrade.md#deployment-status) ("Deployment status"). Every V2-only notification point on this page is source-verified against the `v2.0.0` contract and has not shipped to WAX mainnet.
+See [AtomicAssets V2 upgrade](v2-upgrade.md#deployment-status) ("Deployment status"). Every V2-only notification point on this page is source-verified against the `v2.0.0` contract, the build that WAX mainnet, WAX testnet, and jungle4 run.

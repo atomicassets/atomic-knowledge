@@ -35,7 +35,7 @@ The API now serves mycreaqm3wtb, authored by mycreator11.
 
 ## What it signs
 
-`ActionBuilder` from `@atomichub/atomicassets` is synchronous and holds no session. `createcol` returns one `{ account, name, data }` object, and the command attaches the authorization its session carries, so building an action and signing one stay separate steps. The session itself is a WharfKit `Session` on `Chains.WAXTestnet` with the private-key plugin holding the key in memory, which is the shape for a script and never for a browser. WAX testnet is the chain because that is where the V2 contracts run.
+`ActionBuilder` from `@atomichub/atomicassets` is synchronous and holds no session. `createcol` returns one `{ account, name, data }` object, and the command attaches the authorization its session carries, so building an action and signing one stay separate steps. The session itself is a WharfKit `Session` on `Chains.WAXTestnet` with the private-key plugin holding the key in memory, which is the shape for a script and never for a browser. WAX testnet is the chain because it runs the same V2 contracts as mainnet and nothing on it has value.
 
 The collection name is twelve characters: six carried over from the actor so a reader can tell whose it is, and six from `randomBytes` so a second run does not collide with the first. Twelve characters with no dot is the naming path that needs no co-signer. A name that happens to be a registered account still needs that account to sign, and the chain says so.
 

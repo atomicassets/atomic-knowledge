@@ -94,11 +94,11 @@ Source: `atomicmarket-contract src/atomicmarket.cpp:2993-3026` (`internal_add_ba
 
 ## Supported tokens
 
-There is no separate `tokenconfigs` table. Supported tokens live as a `vector<TOKEN>` field (`supported_tokens`, each entry a `{token_contract, token_symbol}` pair) inside the `config` singleton, scoped to the contract itself. A live read against WAX mainnet confirms the shape (production runs AtomicMarket V1; this part of `config` is unchanged in V2):
+There is no separate `tokenconfigs` table. Supported tokens live as a `vector<TOKEN>` field (`supported_tokens`, each entry a `{token_contract, token_symbol}` pair) inside the `config` singleton, scoped to the contract itself. A live read against WAX mainnet confirms the shape:
 
 ```json
 {
-  "version": "1.3.3",
+  "version": "2.0.0",
   "supported_tokens": [
     { "token_contract": "eosio.token", "token_symbol": "8,WAX" }
   ]

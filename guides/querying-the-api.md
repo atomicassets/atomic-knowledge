@@ -19,7 +19,7 @@ The examples here use WAX mainnet hosts. The `atomicassets` and `atomicmarket` c
 | Chain tables (`get_table_rows`) | `https://wax.greymass.com` | `https://waxtestnet.greymass.com` |
 | HTTP API | `https://wax.api.atomicassets.io` | `https://test.wax.api.atomicassets.io` |
 
-The testnet API host runs the same atomicassets-api software indexing the testnet chain. The mainnet host has no testnet data, so an integrator who changes only the RPC node and keeps the mainnet API host reads an unrelated chain and sees a working request return facts about someone else's assets. Testnet is also where the V2 contracts run, so a V2-only route such as the royalty read layer answers there and returns HTTP 416 everywhere on mainnet; see [atomicassets-api HTTP API](../reference/api.md#the-royalty-routes-answer-416-when-a-collection-has-no-config) ("The royalty routes answer 416 when a collection has no config").
+The testnet API host runs the same atomicassets-api software indexing the testnet chain. The mainnet host has no testnet data, so an integrator who changes only the RPC node and keeps the mainnet API host reads an unrelated chain and sees a working request return facts about someone else's assets. Both chains run the V2 contracts, so a V2-only route such as the royalty read layer answers on both hosts and returns HTTP 416 only for a collection with no configuration; see [atomicassets-api HTTP API](../reference/api.md#the-royalty-routes-answer-416-when-a-collection-has-no-config) ("The royalty routes answer 416 when a collection has no config").
 
 ## Percent-encode every caller-supplied URL part
 

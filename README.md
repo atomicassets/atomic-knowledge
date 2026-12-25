@@ -23,7 +23,7 @@ The pages are read against these baselines:
 - `atomicassets-sdk` at tag `v2.1.1`, commit `5c70c62`, and `atomicmarket-sdk` at tag `v2.4.1`, commit `437300b`
 - `@atomichub/vert` at `2.2.0`
 
-WAX mainnet still runs the V1 `atomicassets` and `atomicmarket` contracts while WAX testnet and jungle4 run V2, so an action that exists only in V2 fails when it is sent to mainnet (`reference/validation.md`).
+WAX mainnet, WAX testnet, and jungle4 all run the V2 `atomicassets` and `atomicmarket` contracts, so an action that exists only in V2 is available on all three (`reference/validation.md`).
 
 ## What it covers
 

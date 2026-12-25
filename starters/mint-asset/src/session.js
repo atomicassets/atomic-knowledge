@@ -13,10 +13,10 @@ import { Chains, Session } from '@wharfkit/session';
 import { WalletPluginPrivateKey } from '@wharfkit/wallet-plugin-privatekey';
 
 /**
- * WAX testnet is where the V2 contracts run, so it is the chain every starter
- * here signs against. The chain id is what a signature commits to: a session
- * pointed at the wrong chain produces a transaction the target rejects rather
- * than a network error.
+ * WAX testnet runs the same V2 contracts as mainnet and holds nothing of value,
+ * so it is the chain every starter here signs against. The chain id is what a
+ * signature commits to: a session pointed at the wrong chain produces a
+ * transaction the target rejects rather than a network error.
  *
  * @param {Record<string, string>} env process environment holding the credentials
  * @returns {Session}

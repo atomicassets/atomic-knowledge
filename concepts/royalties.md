@@ -38,7 +38,7 @@ For a client, the payout record is the indexer's per-listing logs route rather t
 
 ## Where this runs
 
-The split engine is a V2 feature. WAX testnet runs V2 and a settlement there has been observed paying founders, template, and attribute shares that sum exactly to the collection fee. WAX mainnet still runs V1, where the collection fee goes to the author undivided. See [AtomicAssets V2 upgrade](../reference/atomicassets/v2-upgrade.md#deployment-status) ("Deployment status"). One consequence reaches every client: the hosted royalty routes answer 416 for every mainnet collection, which is the normal empty answer there rather than a per-collection fact. See [atomicassets-api HTTP API](../reference/api.md#the-royalty-routes-answer-416-when-a-collection-has-no-config) ("The royalty routes answer 416 when a collection has no config").
+The split engine is a V2 feature, and WAX mainnet and WAX testnet both run V2. A settlement on WAX testnet has been observed paying founders, template, and attribute shares that sum exactly to the collection fee. On a chain that still runs V1, the collection fee goes to the author undivided. See [AtomicAssets V2 upgrade](../reference/atomicassets/v2-upgrade.md#deployment-status) ("Deployment status"). The hosted royalty configuration route answers 416 for a collection that has no royalty configuration, which is the normal empty answer rather than a failure. See [atomicassets-api HTTP API](../reference/api.md#the-royalty-routes-answer-416-when-a-collection-has-no-config) ("The royalty routes answer 416 when a collection has no config").
 
 ## Next
 

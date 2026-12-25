@@ -27,11 +27,11 @@ Source: live probes of `https://wax.api.atomicassets.io/atomicmarket/v1/sales?li
 
 ## The royalty routes answer 416 when a collection has no config
 
-The AtomicMarket v2 royalty routes (`/atomicmarket/v1/royalties/{collection_name}` and its `/templates` and `/attributes` children) answer HTTP 416 with `{"success": false, "message": "Royalty config not found"}` for a collection that has no royalty configuration. That is the normal empty result, not a transport or a routing failure, and 404 is not what these routes return.
+The AtomicMarket v2 royalty configuration route (`/atomicmarket/v1/royalties/{collection_name}`) answers HTTP 416 with `{"success": false, "message": "Royalty config not found"}` for a collection that has no royalty configuration. That is the normal empty result, not a transport or a routing failure, and 404 is not what this route returns. Its `/templates` and `/attributes` children answer HTTP 200 with an empty list for the same collection.
 
-The distinction matters on WAX mainnet, which still runs the V1 contracts and therefore has no royalty configuration for any collection: every mainnet request to these routes answers 416. A client that treats 416 as "this collection configured no royalties" reads a chain-wide "the route has no data here" as a per-collection fact. `@atomichub/atomicmarket`'s `getRoyaltyConfig` maps 416 to `null` and lets every other status raise, so the same trap sits behind a `null` there; see [@atomichub/atomicmarket SDK](sdk/atomicmarket.md).
+A collection with a configuration answers 200 on WAX mainnet and on WAX testnet, because both run the V2 contracts, so 416 is a per-collection answer. `@atomichub/atomicmarket`'s `getRoyaltyConfig` maps 416 to `null` and lets every other status raise; see [@atomichub/atomicmarket SDK](sdk/atomicmarket.md).
 
-Source: live probes of `https://wax.api.atomicassets.io/atomicmarket/v1/royalties/pixeltycoons` (416, `Royalty config not found`), `https://test.wax.api.atomicassets.io/atomicmarket/v1/royalties/royaltycol11` (200) and `/royalties/farmmetricsx` (416); the five royalty routes are listed in the OpenAPI document at `https://wax.api.atomicassets.io/docs/swagger-ui-init.js`
+Source: live probes of `https://wax.api.atomicassets.io/atomicmarket/v1/royalties/pixeltycoons` (416, `Royalty config not found`) and `/royalties/battleminers` (200), `https://test.wax.api.atomicassets.io/atomicmarket/v1/royalties/royaltycol11` (200) and `/royalties/farmmetricsx` (416); the five royalty routes are listed in the OpenAPI document at `https://wax.api.atomicassets.io/docs/swagger-ui-init.js`
 
 ## Template buyoffers keep all lifecycle states
 

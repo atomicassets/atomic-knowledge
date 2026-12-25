@@ -6,7 +6,7 @@ key-modules: ["atomicassets-contract (v2.0.0): src/atomicassets.cpp, include/ato
 
 # AtomicAssets attribute serialization
 
-The custom binary format the `atomicassets` contract uses to store attribute data (collection data, and template/asset immutable and mutable data) as `vector<uint8_t>` table fields instead of raw ABI structs. The format is schema-driven: encoding and decoding both require the same ordered `FORMAT` list (see [AtomicAssets attribute type system](custom-types.md)) that produced the bytes. Baseline is the V2 contract, tag `v2.0.0` of `atomicassets-contract` (the release pinned for both testnets); the encoding logic is unchanged from V1 (see "Changed in V2" below).
+The custom binary format the `atomicassets` contract uses to store attribute data (collection data, and template/asset immutable and mutable data) as `vector<uint8_t>` table fields instead of raw ABI structs. The format is schema-driven: encoding and decoding both require the same ordered `FORMAT` list (see [AtomicAssets attribute type system](custom-types.md)) that produced the bytes. Baseline is the V2 contract, tag `v2.0.0` of `atomicassets-contract` (the release deployed on WAX mainnet, WAX testnet, and jungle4); the encoding logic is unchanged from V1 (see "Changed in V2" below).
 
 ## The format trades a schema lookup for RAM
 
