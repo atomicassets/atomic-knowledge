@@ -6,9 +6,9 @@ These are settings an administrator applies, not files a pull request changes. T
 
 Description:
 
-> Validated, source-cited knowledge for AtomicAssets and AtomicMarket on WAX and other Antelope chains. Rendered at docs.atomicassets.io.
+> Validated, source-cited knowledge for AtomicAssets and AtomicMarket on WAX and other Antelope chains.
 
-Homepage: `https://docs.atomicassets.io`
+Homepage: none.
 
 Topics: `atomicassets`, `atomicmarket`, `atomictools`, `wax`, `antelope`, `eosio`, `smart-contracts`, `blockchain`, `documentation`, `knowledge-base`
 
