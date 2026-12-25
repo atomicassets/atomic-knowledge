@@ -38,7 +38,7 @@ Its limit is the scoping. The `assets` table is scoped by owner and carries no c
 
 The indexer reads the chain into a database and serves it over HTTP, which is what makes the queries a chain read cannot do possible: filtering assets by collection or template, joining an asset to its template and schema, and returning attribute data already decoded.
 
-Three properties come with that. The market list routes cap `limit` at 100 on the reference deployment and reject a larger value with HTTP 400 rather than clamping it, so paging code bounds the value and uses `page`. Rate limiting is a deployment setting, present on the reference deployment and absent where an operator has not configured it. And the data is behind the chain by however far the indexer is behind, which is small but never zero. See [atomicassets-api HTTP API](../reference/api.md) and [atomicassets-api indexer](../reference/atomicassets-api.md).
+Three properties come with that. The sales, auction, and buyoffer list routes cap `limit` at 100 on the reference deployment and reject a larger value with HTTP 400 rather than clamping it, so paging code bounds the value and uses `page`. Rate limiting is a deployment setting, present on the reference deployment and absent where an operator has not configured it. And the data is behind the chain by however far the indexer is behind, which is small but never zero. See [atomicassets-api HTTP API](../reference/api.md) and [atomicassets-api indexer](../reference/atomicassets-api.md).
 
 ## Why a raw row is not readable on its own
 

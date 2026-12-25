@@ -8,7 +8,7 @@ key-modules: ["atomicmarket-contract (v2.0.0): src/atomicmarket.cpp", "atomicass
 
 Workflow patterns for reading Atomic data, combining facts from the `reference/` files. Each pattern links back to the reference section that carries the underlying fact.
 
-For the full endpoint, parameter, and schema listing, use the deployment's Swagger UI (`https://wax.api.atomicassets.io/docs/` on the WAX reference deployment); see [atomicassets-api HTTP API](../reference/api.md#interactive-reference-swagger-ui) ("Interactive reference (Swagger UI)"), which also covers why no standalone OpenAPI JSON is published.
+For the full endpoint, parameter, and schema listing, use the deployment's Swagger UI (`https://wax.api.atomicassets.io/docs/` on the WAX reference deployment); see [atomicassets-api HTTP API](../reference/api.md#interactive-reference-swagger-ui) ("Interactive reference (Swagger UI)"), which also covers the OpenAPI JSON document at `/openapi.json`.
 
 ## Switching to testnet means swapping two hosts, not one
 
@@ -42,7 +42,7 @@ See [@atomichub/atomicassets SDK](../reference/sdk/atomicassets.md#path-segments
 
 ## Paginate list endpoints under the limit cap
 
-List endpoints such as `/atomicmarket/v1/sales` and `/atomicmarket/v1/buyoffers` reject `limit` values above the server's cap (100 on the reference deployment at wax.api.atomicassets.io) with HTTP 400 and `{"success": false, "message": "Invalid value for parameter limit"}`; the value is not clamped. Bound `limit` to 100 and advance with `page`:
+List endpoints such as `/atomicmarket/v1/sales` and `/atomicmarket/v1/buyoffers` reject `limit` values above the endpoint's cap (100 for these two on the reference deployment at wax.api.atomicassets.io, higher on some other lists) with HTTP 400 and `{"success": false, "message": "Invalid value for parameter limit"}`; the value is not clamped. Bound `limit` to 100 and advance with `page`:
 
 ```sh
 curl 'https://wax.api.atomicassets.io/atomicmarket/v1/sales?limit=100&page=1'
@@ -54,7 +54,7 @@ curl 'https://wax.api.atomicassets.io/atomicmarket/v1/sales?limit=100&page=2'
 // avoid: limit=1000, or an HTTP helper that returns an empty list on failure
 ```
 
-Always treat a non-2xx response as an error. An HTTP helper that returns undefined or an empty list on failure silently turns an over-limit request into a zero count (a wrong answer, not a missing one). See [atomicassets-api HTTP API](../reference/api.md#list-endpoints-cap-limit-at-100) ("List endpoints cap limit at 100").
+Always treat a non-2xx response as an error. An HTTP helper that returns undefined or an empty list on failure silently turns an over-limit request into a zero count (a wrong answer, not a missing one). See [atomicassets-api HTTP API](../reference/api.md#each-list-endpoint-caps-limit) ("Each list endpoint caps limit").
 
 ## Filter template buyoffers by state
 

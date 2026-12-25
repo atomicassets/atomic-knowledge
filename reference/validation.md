@@ -12,7 +12,7 @@ This log traces how every fact in `reference/` and `guides/` was checked before 
 
 - `atomicassets-contract` at `v2.0.0`
 - `atomicmarket-contract` at `v2.0.0`
-- `atomicassets-api` at tag `2.2.0`, commit `cf8bf323` (both hosted deployments report this version on `/health`)
+- `atomicassets-api` at tag `2.2.0`, commit `cf8bf323` (the hosted WAX deployments report a `2.8` release on `/health`, so a live read can show behavior newer than this pin)
 - `atomictools-contract` at commit `d89ce79e4` (the upstream repository has no release tag; the deployed `atomictoolsx` ABI on WAX matches this commit exactly)
 - `atomicassets-sdk` at tag `v2.1.1`, commit `5c70c62` (published as `@atomichub/atomicassets` 2.1.1)
 - `@atomichub/atomicassets` at `2.2.0`, published from tag `v2.2.0`, read for attribute decoding only; the two SDK pages hold the `atomicassets-sdk` `v2.1.1` pin above

@@ -2,6 +2,16 @@
 
 What each release of this corpus changed, one release per tag. `Corrected` comes first in every release, because a fact that was wrong is what a returning reader has to see before anything else. The other sections are `Added`, `Revalidated`, and `Removed`, in that order, and a section with nothing in it is left out.
 
+## 2026.12.1
+
+### Corrected
+
+- `reference/api.md` gives the list cap per endpoint: 5000 rows for accounts and burns, 1000 for assets, collections, schemas, and templates, and 100 for sales, auctions, buyoffers, template buyoffers, offers, transfers, and logs. The pages called 100 the cap for every list.
+- The hosted API serves its OpenAPI document as JSON at `/openapi.json`. `reference/api.md` and `guides/querying-the-api.md` said that no JSON document is published.
+- Both hosted WAX deployments report a `2.8` release on `/health`. The source citations stay at tag `2.2.0`.
+- `reference/atomicassets/tables.md` describes the `mediatype` that the API derives from an attribute's name and type when no descriptor is set.
+- The heading on template buyoffers in `reference/api-streaming.md` matches its section: creation is the only lifecycle change that broadcasts.
+
 ## 2026.12.0
 
 ### Corrected

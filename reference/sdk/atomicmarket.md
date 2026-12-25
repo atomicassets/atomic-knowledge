@@ -325,8 +325,8 @@ The read-path choice mirrors the AtomicAssets SDK, consistent with `guides/query
 
 | Read path | When it is right | Caveat |
 | --- | --- | --- |
-| `AtomicMarketApi` (this SDK) | Typed indexer reads of sales, auctions, buyoffers, marketplaces, the royalty layer, and the settled payout ledger from JS/TS | Inherits the deployment's `limit` cap of 100, and failures arrive as a rejected promise carrying `ApiError`, except a bad path id, which throws a plain `Error` before any request |
+| `AtomicMarketApi` (this SDK) | Typed indexer reads of sales, auctions, buyoffers, marketplaces, the royalty layer, and the settled payout ledger from JS/TS | Inherits the deployment's per-endpoint `limit` caps, and failures arrive as a rejected promise carrying `ApiError`, except a bad path id, which throws a plain `Error` before any request |
 | Raw HTTP against the AtomicMarket API | Outside a JS runtime, or when you want direct control over paging | You own the percent-encoding, the state-enum choice, and treating a non-2xx as an error; the endpoints are in [atomicassets-api HTTP API](../api.md) |
 | Chain table reads (`@wharfkit/antelope` `get_table_rows`) | Unindexed marketplace state without indexer lag | The numeric-key and `show_payer` behaviors in [@wharfkit/antelope client behavior](../wharfkit.md) apply, and large ids can arrive as strings |
 
-List endpoints reached through `AtomicMarketApi` inherit the deployment's `limit` cap of 100; see [atomicassets-api HTTP API](../api.md#list-endpoints-cap-limit-at-100) ("List endpoints cap limit at 100").
+List endpoints reached through `AtomicMarketApi` inherit the deployment's per-endpoint `limit` caps; see [atomicassets-api HTTP API](../api.md#each-list-endpoint-caps-limit) ("Each list endpoint caps limit").
